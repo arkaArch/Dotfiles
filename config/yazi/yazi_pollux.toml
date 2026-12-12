@@ -1,0 +1,23 @@
+[mgr]
+ratio = [1,3,4]
+show_hidden = true
+
+
+[opener]
+image = [{ run = 'ristretto %s', orphan = true, desc = "Image Viewer", for = "linux" },]
+# "orphan = true": detaches the GUI apps from your terminal so they stay open even if you close 
+# Yazi or your terminal window.
+
+
+[open]
+# prepend_rules overrides Yazi's built-in defaults
+# MIME: Multipurpose Internet Mail Extensions is a standard system used by Linux, web browsers, and
+# email clients to identify what kind of data is inside a file, regardless of its file extension.
+# Example:
+# notes.txt ->	text/plain
+# photo.jpg -> image/jpeg
+# song.mp3	 -> audio/mpeg
+# data.json	-> application/json
+# empty_file -> inode/empty
+
+prepend_rules = [{ mime = "image/*", use = "image" },]
