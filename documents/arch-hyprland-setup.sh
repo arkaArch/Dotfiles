@@ -5,7 +5,7 @@ sudo pacman -S noto-fonts{,-cjk,-emoji,-extra}
 sudo pacman -S ttf-cascadia-code-nerd ttf-firacode-nerd
 
 # Install Hyprland and it's components:
-sudo pacman -S hyprland hyprpaper hyprlock htpridle rofi mako waybar wl-clipboard
+sudo pacman -S hyprland hyprpaper hyprlock hypridle rofi mako waybar wl-clipboard
 ln -svf ~/Dotfiles/config/{hypr,rofi,mako,waybar} ~/.config
 
 # Install terminals:
