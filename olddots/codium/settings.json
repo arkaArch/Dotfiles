@@ -13,5 +13,7 @@
         88
     ],
     "chat.viewSessions.enabled": false,
-    "update.showReleaseNotes": false
+    "update.showReleaseNotes": false,
+    "chat.titleBar.signIn.enabled": false,
+    "chat.titleBar.openInAgentsWindow.enabled": false
 }
