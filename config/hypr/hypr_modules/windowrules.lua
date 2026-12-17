@@ -34,6 +34,16 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    match = {
+        class = "dev.zed.Zed",
+        title = "^(Zed — Settings)$",
+    },
+    float = true,
+    center = true,
+    size = { 1200, 750 },
+})
+
+hl.window_rule({
     -- Ignore maximize requests from all apps.
     name = "suppress-maximize-events",
     match = { class = ".*" },
