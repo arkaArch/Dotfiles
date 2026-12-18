@@ -62,7 +62,5 @@ sudo pacman -S vulkan-intel
 
 # ---------------------------------- Programming ---------------------------------- #
 sudo pacman -S clang gdb
-sudo pacman -S zed
-ln -svf ~/Dotfiles/gconfig/zed/settings.json ~/.config/zed/
 # sudo pacman -S code
 # ln -svf ~/Dotfiles/gconfig/codium/settings.json ~/.config/Code\ -\ OSS/User/
