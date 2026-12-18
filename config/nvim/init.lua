@@ -89,6 +89,8 @@ vim.pack.add({
     'https://github.com/nvim-lualine/lualine.nvim',
     'https://github.com/lukas-reineke/indent-blankline.nvim',
     'https://github.com/nvim-tree/nvim-tree.lua',
+    "https://github.com/selimacerbas/kitehost.nvim",
+    "https://github.com/selimacerbas/mdkite.nvim",
     'https://github.com/neovim/nvim-lspconfig',
 })
 
@@ -129,7 +131,18 @@ vim.keymap.set("n", "<leader>ec", "<cmd>NvimTreeCollapse<CR>", {desc = "Collapse
 --   'D' -> Trash a file/directory
 -- }
 
-
+-- Markdown Preview(mdkite)
+require("mdkite").setup({
+    browser = "firefox",
+    instance_mode = "takeover",  -- "takeover" (one tab) or "multi" (tab per instance)
+    port = 0,                    -- 0 = auto (8421 for takeover, OS-assigned for multi)
+    open_browser = true,
+    default_theme = "dark",      -- "dark" or "light"; initial preview theme
+    debounce_ms = 300,
+})
+vim.keymap.set("n", "<leader>mds", "<cmd>MdKite start<cr>", { desc = "Markdown: Start preview" })
+vim.keymap.set("n", "<leader>mdS", "<cmd>MdKite stop<cr>", { desc = "Markdown: Stop preview" })
+vim.keymap.set("n", "<leader>mdr", "<cmd>MdKite refresh<cr>", { desc = "Markdown: Refresh preview" })
 
 -- ===================================================
 -- LSP CONFIG
