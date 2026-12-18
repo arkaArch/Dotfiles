@@ -58,7 +58,9 @@ sudo systemctl enable bluetooth.service
 # Install vulkan-intel(Don't know wheather its required or not)
 sudo pacman -S vulkan-intel
 
-
+# Setup power profile service:
+sudo pacman -S power-profiles-daemon
+sudo systemctl enable --now power-profiles-daemon
 
 # ---------------------------------- Programming ---------------------------------- #
 sudo pacman -S clang gdb

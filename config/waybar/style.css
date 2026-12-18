@@ -66,6 +66,18 @@ window#waybar>box {
     color: @blue;
 }
 
+#power-profiles-daemon.performance {
+    color: @orange;
+}
+
+#power-profiles-daemon.balanced {
+    color: @yellow;
+}
+
+#power-profiles-daemon.power-saver {
+    color: @magenta;
+}
+
 #battery.plugged {
     color: @cyan;
 }
