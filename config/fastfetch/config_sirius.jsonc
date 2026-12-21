@@ -1,9 +1,11 @@
 {
     "logo": {
+    		"source": "$HOME/Dotfiles/config/fastfetch/logos/fedora_hat_inverted_ascii.txt",
         "color": {
             "1": "blue",
             "2": "white"
-        }
+        },
+        "padding": { "top": 2 }
     },
     
     "modules": [
@@ -26,7 +28,7 @@
 
         {
             "type": "os",
-            "key": "  󰣇 Distro",
+            "key": "   Distro",
             "format": "{2}",
             "keyColor": "red"
         },

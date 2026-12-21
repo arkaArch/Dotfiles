@@ -17,6 +17,7 @@ sudo dnf remove \
 sudo dnf remove f43-backgrounds-base
 sudo dnf autoremove
 
+# Disable bluetooth services
 sudo systemctl disable bluetooth.service
 
 
@@ -33,10 +34,6 @@ EOF
 
 # Change hostname:
 sudo hostnamectl set-hostname sirius
-
-# Install an extra terminal:
-sudo dnf install kitty
-ln -svf ~/Dotfiles/config/kitty ~/.config
 
 # Yazi:
 sudo dnf copr enable lihaohong/yazi
@@ -69,9 +66,14 @@ sudo dnf install mpd ncmpcpp
 ln -svf ~/Dotfiles/config/{mpd,ncmpcpp} ~/.config
 systemctl --user enable --now mpd
 
+# Setup neovim:
+sudo dnf install neovim
+ln -sv ~/Dotfiles/config/nvim ~/.config/
+
 # Update xdg-directories:
 ln -svf ~/Dotfiles/gconfig/xdg/user-dirs.dirs ~/.config/
 rm -r Desktop Documents Templates Public 
+
 
 
 # =============================== CUSTOMIZE GNOME =============================== #
@@ -126,3 +128,23 @@ gsettings set org.gnome.TextEditor spellcheck false
 
 # Nautilus configuration:
 gsettings set org.gnome.nautilus.icon-view default-zoom-level 'small-plus'
+
+
+
+# =============================== PROGRAMMING SETUP ============================= #
+sudo dnf install clang gdb
+
+# Setup codium:
+sudo tee -a /etc/yum.repos.d/vscodium.repo << 'EOF'
+[gitlab.com_paulcarroty_vscodium_repo]
+name=gitlab.com_paulcarroty_vscodium_repo
+baseurl=https://paulcarroty.gitlab.io/vscodium-deb-rpm-repo/rpms/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg
+metadata_expire=1h
+EOF
+sudo dnf install codium
+ln -svf ~/Dotfiles/gconfig/codium/settings.json ~/.config/VSCodium/User/
+

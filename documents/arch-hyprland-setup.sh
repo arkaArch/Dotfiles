@@ -64,5 +64,4 @@ sudo systemctl enable --now power-profiles-daemon
 
 # ---------------------------------- Programming ---------------------------------- #
 sudo pacman -S clang gdb
-# sudo pacman -S code
-# ln -svf ~/Dotfiles/gconfig/codium/settings.json ~/.config/Code\ -\ OSS/User/
+
