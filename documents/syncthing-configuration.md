@@ -1,6 +1,5 @@
 ### Start and enable syncthing both machines:
-* sudo systemctl start syncthing@arka
-* sudo systemctl enable syncthing@arka 
+* sudo systemctl enable --now syncthing@arka
 
 ### Provide username and password both devices:
 * Browser -> http://localhost:8384

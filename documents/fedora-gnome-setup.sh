@@ -4,11 +4,11 @@
 
 # Uninstall unnecessary apps -------------------------->
 sudo dnf remove \
-	abrt amd-{gpu,ucode}-firmware anaconda* baobab \
+	abrt amd-{gpu,ucode}-firmware anaconda* baobab bluez \
 	cups system-config-printer-udev NetworkManager-bluetooth \
 	gnome-{abrt,bluetooth,boxes,calendar,classic-session,connections,contacts}\
 	gnome-{font-viewer,initial-setup,maps,tour,user-docs,weather} \
-	fedora-{bookmarks,chromium-config} mediawriter \
+	fedora-{bookmarks,chromium-config} mediawriter malcontent-control\
 	nano ntfs-3g ntfs-3g-libs {nvidia-gpu,nxpwireless}-firmware \
 	libreoffice-core decibels showtime snapshot simple-scan \
 	vpnc virtualbox-guest-additions yelp
@@ -18,7 +18,7 @@ sudo dnf remove f43-backgrounds-base
 sudo dnf autoremove
 
 # Disable bluetooth services
-sudo systemctl disable bluetooth.service
+# sudo systemctl disable bluetooth.service
 
 
 # Make dnf faster and update -------------------------->
@@ -39,7 +39,7 @@ sudo hostnamectl set-hostname sirius
 sudo dnf copr enable lihaohong/yazi
 sudo dnf install yazi --setopt=install_weak_deps=True
 mkdir ~/.config/yazi
-find "$HOME/Dotfiles/config/yazi" -mindepth 1 -maxdepth 1 ! -name "yazi_sirius.toml" ! -name "yazi_pollux.toml" -exec ln -sv {} "$HOME/.config/yazi" \;
+find "$HOME/Dotfiles/config/yazi" -mindepth 1 -maxdepth 1 ! -name "yazi_sirius.toml" ! -name  "yazi_pollux.toml" -exec ln -sv {} "$HOME/.config/yazi" \;
 ln -sv ~/Dotfiles/config/yazi/yazi_sirius.toml ~/.config/yazi/yazi.toml
 
 # Zsh and Tools:
@@ -54,9 +54,7 @@ ln -svf ~/Dotfiles/config/fastfetch/config_sirius.jsonc ~/.config/fastfetch/conf
 sudo dnf install mpv yt-dlp
 
 # Setting rpmfusion repo:
-sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm \
-	-E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-\
-	nonfree-release-$(rpm -E %fedora).noarch.rpm
+sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 sudo dnf config-manager setopt fedora-cisco-openh264.enabled=1
 # Important for codecs
 sudo dnf install ffmpeg --allowerasing
@@ -67,12 +65,12 @@ ln -svf ~/Dotfiles/config/{mpd,ncmpcpp} ~/.config
 systemctl --user enable --now mpd
 
 # Setup neovim:
-sudo dnf install neovim
+sudo dnf install --setopt=install_weak_deps=False neovim
 ln -sv ~/Dotfiles/config/nvim ~/.config/
 
 # Update xdg-directories:
 ln -svf ~/Dotfiles/gconfig/xdg/user-dirs.dirs ~/.config/
-rm -r Desktop Documents Templates Public 
+rm -r Desktop Documents Templates Public Projects
 
 
 
@@ -110,7 +108,7 @@ gsettings set org.gnome.settings-daemon.plugins.media-keys help "['', '<Alt>F10'
 # Terminal(ptyxis) configurations:
 gsettings set org.gnome.Ptyxis audible-bell false
 gsettings set org.gnome.Ptyxis use-system-font false
-gsettings set org.gnome.Ptyxis font-name 'CaskaydiaCove Nerd Font 10'
+gsettings set org.gnome.Ptyxis font-name 'CaskaydiaCove Nerd Font 10.5'
 gsettings set org.gnome.Ptyxis.Profile:/org/gnome/Ptyxis/Profiles/$(gsettings get \
 org.gnome.Ptyxis default-profile-uuid | tr -d \')/ opacity 0.95
 
@@ -127,24 +125,31 @@ gsettings set org.gnome.TextEditor spellcheck false
 # gnome-text-editor settings
 
 # Nautilus configuration:
+gsettings set org.gtk.gtk4.Settings.FileChooser show-hidden true
 gsettings set org.gnome.nautilus.icon-view default-zoom-level 'small-plus'
+
+# Install dash-to-panel gnome extension:
+sudo dnf install sudo dnf install gnome-shell-extension-dash-to-panel gnome-extensions-app
+# Now log out and log back in to enable the extension
+# Right click -> Dash to Panel Settings -> Import from file -> $HOME/Dotfiles/gconfig/panel/right-floating -> Open
 
 
 
 # =============================== PROGRAMMING SETUP ============================= #
-sudo dnf install clang gdb
+sudo dnf install --setopt=install_weak_deps=False clang gdb
 
 # Setup codium:
-sudo tee -a /etc/yum.repos.d/vscodium.repo << 'EOF'
-[gitlab.com_paulcarroty_vscodium_repo]
-name=gitlab.com_paulcarroty_vscodium_repo
-baseurl=https://paulcarroty.gitlab.io/vscodium-deb-rpm-repo/rpms/
-enabled=1
-gpgcheck=1
-repo_gpgcheck=1
-gpgkey=https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg
-metadata_expire=1h
-EOF
-sudo dnf install codium
-ln -svf ~/Dotfiles/gconfig/codium/settings.json ~/.config/VSCodium/User/
+# sudo tee -a /etc/yum.repos.d/vscodium.repo << 'EOF'
+# [gitlab.com_paulcarroty_vscodium_repo]
+# name=gitlab.com_paulcarroty_vscodium_repo
+# baseurl=https://paulcarroty.gitlab.io/vscodium-deb-rpm-repo/rpms/
+# enabled=1
+# gpgcheck=1
+# repo_gpgcheck=1
+# gpgkey=https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg
+# metadata_expire=1h
+# EOF
+# 
+# sudo dnf install codium
+# ln -svf ~/Dotfiles/gconfig/codium/settings.json ~/.config/VSCodium/User/
 
